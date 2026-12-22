@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7c1815">
+  <meta name="description" content="Angithi Tadka by Madaan - 100% Pure Vegetarian restaurant menu, thalis, starters, main course and Chinese.">
+  <title>Angithi Tadka | 100% Pure Vegetarian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon:#7c1815; --maroon-dark:#4b0d0b; --gold:#f1b84b;
+      --cream:#fff8ed; --paper:#fffdf8; --ink:#2d211d; --muted:#776862;
+      --line:#eadfd1; --green:#247a45;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:#fbf7ef;font-family:"DM Sans",sans-serif;line-height:1.55}
+    a{color:inherit}
+    .topbar{min-height:38px;display:flex;justify-content:center;align-items:center;padding:8px 16px;background:var(--maroon-dark);color:#ffe5ad;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-align:center}
+    .header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 5vw;background:rgba(255,253,248,.96);border-bottom:1px solid rgba(124,24,21,.11);backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+    .brand-mark{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:var(--gold);background:var(--maroon);font:700 1.55rem "Playfair Display",serif;box-shadow:inset 0 0 0 2px rgba(241,184,75,.55)}
+    .brand-name{color:var(--maroon);font:700 1.35rem "Playfair Display",serif;line-height:1}
+    .brand-name small{display:block;margin-top:5px;color:var(--muted);font:700 .57rem "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase}
+    .nav{display:flex;align-items:center;gap:22px}
+    .nav a{font-size:.88rem;font-weight:700;text-decoration:none}
+    .nav a:hover{color:var(--maroon)}
+    .button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 18px;color:white;background:var(--maroon);font-weight:800;text-decoration:none;cursor:pointer;transition:.18s}
+    .button:hover{background:#a42b24;transform:translateY(-2px)}
+    .button.gold{color:var(--maroon-dark);background:var(--gold)}
+    .hero{position:relative;overflow:hidden;min-height:560px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding:70px 8vw;color:white;background:radial-gradient(circle at 85% 25%,rgba(241,184,75,.18),transparent 28%),linear-gradient(120deg,#430d0b,#7c1815 68%,#a52b22)}
+    .hero-copy{position:relative;z-index:2}
+    .eyebrow{color:var(--gold);font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .hero h1{max-width:720px;margin:14px 0 20px;font:700 clamp(3.2rem,6vw,5.4rem)/.96 "Playfair Display",serif;letter-spacing:-.04em}
+    .hero h1 span{color:var(--gold)}
+    .hero p{max-width:610px;color:#f6e5d7;font-size:1.08rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:26px}
+    .hero-art{position:relative;z-index:2;justify-self:center;width:min(100%,390px);padding:9px;border:1px solid rgba(255,232,179,.5);border-radius:190px 190px 18px 18px;background:rgba(255,255,255,.08);box-shadow:0 24px 60px rgba(30,5,4,.35)}
+    .hero-art img{display:block;width:100%;height:430px;border-radius:180px 180px 12px 12px;object-fit:cover}
+    .facts{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:.86rem}
+    .facts strong{color:white}
+    .section{padding:78px 5vw}
+    .section-heading{max-width:720px;margin:0 auto 34px;text-align:center}
+    .section-heading h2{margin:8px 0 10px;color:var(--maroon-dark);font:700 clamp(2.1rem,4vw,3.2rem)/1.1 "Playfair Display",serif}
+    .section-heading p{margin:0;color:var(--muted)}
+    .pure-veg{display:flex;justify-content:center;gap:12px;margin:-28px auto 34px}
+    .pure-veg span{padding:8px 13px;border:1px solid #cfe1d3;border-radius:999px;color:var(--green);background:#eff8f1;font-size:.78rem;font-weight:800}
+    .menu-toolbar{max-width:1080px;margin:0 auto 20px}
+    .search{display:block;max-width:520px;margin:0 auto 17px}
+    .search input{width:100%;padding:14px 18px;border:1px solid var(--line);border-radius:999px;outline:none;background:white}
+    .search input:focus{border-color:#b8794d;box-shadow:0 0 0 3px rgba(184,121,77,.12)}
+    .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+    .filter{padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:#64554f;background:white;font-size:.8rem;font-weight:800;cursor:pointer}
+    .filter.active,.filter:hover{border-color:var(--maroon);color:white;background:var(--maroon)}
+    .menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1080px;margin:auto}
+    .menu-card{overflow:hidden;border:1px solid #eee3d7;border-radius:16px;background:var(--paper);box-shadow:0 8px 24px rgba(48,29,18,.05)}
+    .menu-card[hidden]{display:none}
+    .menu-card-head{display:flex;justify-content:space-between;gap:12px;padding:16px 18px 12px;border-bottom:1px solid #f1e9df}
+    .menu-card h3{margin:0;color:var(--maroon);font:700 1.15rem "Playfair Display",serif}
+    .count{color:#99877d;font-size:.72rem}
+    .menu-list{margin:0;padding:4px 18px 13px;list-style:none}
+    .menu-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #eee3d7;font-size:.88rem}
+    .menu-list li:last-child{border-bottom:0}
+    .dish-name{display:flex;align-items:flex-start;gap:8px}
+    .dish-name::before{flex:0 0 auto;width:8px;height:8px;margin-top:7px;border:1px solid var(--green);border-radius:2px;content:""}
+    .dish-price{flex:0 0 auto;color:var(--maroon);font-weight:800;white-space:nowrap}
+    .no-results{display:none;margin:20px;text-align:center;color:var(--muted)}
+    .no-results.show{display:block}
+    .menu-tip{max-width:1080px;margin:20px auto 0;color:var(--muted);font-size:.78rem;text-align:center}
+    .experience{background:var(--cream)}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1080px;margin:auto}
+    .feature{padding:24px;border:1px solid #eee1d1;border-radius:16px;background:white;box-shadow:0 10px 28px rgba(55,31,18,.06)}
+    .feature strong{display:block;margin-bottom:7px;color:var(--maroon);font:700 1.25rem "Playfair Display",serif}
+    .feature p{margin:0;color:var(--muted);font-size:.9rem}
+    .gallery-section{background:#f1e8dc}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1120px;margin:auto}
+    .gallery figure{overflow:hidden;margin:0;border:1px solid rgba(124,24,21,.12);border-radius:13px;background:white;box-shadow:0 8px 22px rgba(57,34,20,.09)}
+    .gallery button{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+    .gallery img{display:block;width:100%;height:230px;object-fit:cover;object-position:top;transition:.25s}
+    .gallery button:hover img{transform:scale(1.025)}
+    .gallery figcaption{padding:9px 11px;color:#59473e;font-size:.74rem;font-weight:800}
+    .contact{color:white;background:var(--maroon-dark)}
+    .contact .section-heading h2{color:white}.contact .section-heading p{color:#ead2c1}
+    .contact-card{max-width:720px;margin:auto;padding:28px;border:1px solid rgba(255,235,213,.18);border-radius:16px;text-align:center;background:rgba(255,255,255,.06)}
+    .contact-card h3{margin:0 0 8px;color:var(--gold);font:700 1.35rem "Playfair Display",serif}
+    .contact-card p{margin:0 0 18px;color:#f4e3d6}
+    footer{display:flex;justify-content:space-between;gap:12px;padding:19px 5vw;color:#d9bdab;background:#310d0b;font-size:.78rem}
+    .lightbox{position:fixed;z-index:50;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(19,9,7,.92)}
+    .lightbox.open{display:flex}.lightbox img{max-width:min(100%,900px);max-height:88vh;border:2px solid rgba(255,255,255,.7);border-radius:7px;object-fit:contain}
+    .lightbox-close{position:absolute;top:17px;right:23px;width:45px;height:45px;border:1px solid white;border-radius:50%;color:white;background:transparent;font-size:1.6rem;cursor:pointer}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:55px 6vw}.hero-art{display:none}.feature-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.header{padding:10px 16px}.nav a:not(.button){display:none}.brand-name{font-size:1.05rem}.nav .button{padding:10px 12px;font-size:.78rem}.hero{min-height:490px;padding:52px 22px}.hero h1{font-size:2.8rem}.hero p{font-size:.96rem}.section{padding:58px 16px}.pure-veg{flex-wrap:wrap}.menu-grid{grid-template-columns:1fr}.gallery{gap:9px}.gallery img{height:190px}.gallery figcaption{font-size:.68rem}footer{flex-direction:column;text-align:center}}
+  </style>
+</head>
+<body>
+  <div class="topbar">100% PURE VEGETARIAN • FLAVOURS THAT FEEL LIKE HOME</div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Angithi Tadka home">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Angithi Tadka<small>by Madaan • Pure Vegetarian</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Menu photos</a>
+      <a href="#contact">Contact</a>
+      <a class="button" href="#menu">Explore</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Pure vegetarian • Punjabi & Indo-Chinese</div>
+        <h1>Flavours from<br><span>the Angithi.</span></h1>
+        <p>From rich paneer and aromatic dal to smoky tandoori favourites, wholesome thalis and crunchy Chinese snacks.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#menu">Explore the menu ↓</a>
+          <a class="button" href="#gallery">View menu photos</a>
+        </div>
+        <div class="facts">
+          <span>🌿 <strong>100% vegetarian</strong></span>
+          <span>🍽️ <strong>Thalis & platters</strong></span>
+          <span>🔥 <strong>Tandoori favourites</strong></span>
+        </div>
+      </div>
+      <div class="hero-art"><img src="WhatsApp Image 2026-12-18 at 5.47.49 PM.jpeg" alt="Angithi Tadka thali platter"></div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div class="eyebrow">Freshly prepared favourites</div>
+        <h2>Explore Our Menu</h2>
+        <p>Browse a selection of dishes, thalis and drinks from the supplied menu.</p>
+      </div>
+      <div class="pure-veg"><span>● 100% Pure Vegetarian</span><span>No Onion / No Garlic available on request</span></div>
+      <div class="menu-toolbar">
+        <label class="search"><span hidden>Search menu</span><input id="menu-search" type="search" placeholder="Search dishes (try “paneer” or “thali”)"></label>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+      <p class="no-results" id="no-results">No dishes found. Try a different search.</p>
+      <p class="menu-tip">Prices are shown as printed on the menu in Indian rupees (₹). Please confirm current availability and prices with the restaurant.</p>
+    </section>
+
+    <section class="section experience">
+      <div class="section-heading"><div class="eyebrow">Made for every occasion</div><h2>A Feast for Every Appetite</h2></div>
+      <div class="feature-grid">
+        <article class="feature"><strong>Punjabi Classics</strong><p>Dal makhani, paneer butter masala, soya chaap and slow-cooked North Indian favourites.</p></article>
+        <article class="feature"><strong>Tandoori & Thali</strong><p>Tikkas, kulchas, matki paneer and complete thali combinations for a satisfying meal.</p></article>
+        <article class="feature"><strong>Chinese & Snacks</strong><p>Chowmein, noodles, momos, spring rolls and Indo-Chinese dishes for every craving.</p></article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading"><div class="eyebrow">A look at the menu</div><h2>Menu Photos</h2><p>Tap any menu card to view it larger.</p></div>
+      <div class="gallery">
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.49 PM (1).jpeg" alt="Main course menu" loading="lazy"></button><figcaption>Main Course</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.52 PM (1).jpeg" alt="Soups, starters and rice menu" loading="lazy"></button><figcaption>Starters & Rice</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.52 PM (2).jpeg" alt="Rice combo and biryani menu" loading="lazy"></button><figcaption>Rice & Biryani</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.51 PM.jpeg" alt="Breads, raita and salad menu" loading="lazy"></button><figcaption>Breads & Sides</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.50 PM (1).jpeg" alt="Chowmein menu" loading="lazy"></button><figcaption>Chowmein</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.50 PM.jpeg" alt="Chinese and momos menu" loading="lazy"></button><figcaption>Chinese & Momos</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.48 PM.jpeg" alt="Tandoori and platters menu" loading="lazy"></button><figcaption>Tandoori & Platters</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.52 PM.jpeg" alt="Mocktails, shakes and ice cream menu" loading="lazy"></button><figcaption>Drinks & Desserts</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.53 PM.jpeg" alt="Thali pricing page" loading="lazy"></button><figcaption>Bulk Thali Pricing</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.53 PM (1).jpeg" alt="Party thali menu" loading="lazy"></button><figcaption>Party Thalis</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.51 PM (1).jpeg" alt="Main course menu" loading="lazy"></button><figcaption>Vegetarian Main Course</figcaption></figure>
+        <figure><button><img src="WhatsApp Image 2026-12-18 at 5.47.49 PM.jpeg" alt="Dhurandhar thali menu" loading="lazy"></button><figcaption>Dhurandhar Thali</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-heading"><div class="eyebrow">We'd love to serve you</div><h2>Visit Angithi Tadka</h2><p>Contact details should be added from the restaurant’s signage or menu.</p></div>
+      <div class="contact-card">
+        <h3>Restaurant Enquiries</h3>
+        <p>Phone number and address were not clearly visible in the supplied menu images.</p>
+        <a class="button gold" href="#gallery">View Menu Photos</a>
+      </div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> Angithi Tadka by Madaan</span><span>100% Pure Vegetarian</span></footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Menu photo preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview">×</button><img src="" alt="">
+  </div>
+
+  <script>
+    const menuSections = [
+      {category:"Main Course",items:[
+        ["Dal Makhani","Half 190 · Full 255"],["Shahi Paneer","Half 195 · Full 245"],["Paneer Butter Masala","Half 235 · Full 325"],["Paneer Malai Methi","Half 235 · Full 325"],["Rogan Josh Chaap","Half 195 · Full 280"],["Dawat-e-Chaap","290 / 365"],["Palak Paneer","150 / 205"],["Mix Veg","160 / 215"],["Jeera Aloo","195 / 245"],["Rajma Masala","150 / 205"],["Chana Masala","150 / 205"],["Soya Keema Paneer","235 / 345"],["Kadhai Chaap Tikka","235 / 345"],["Butter Chaap","235 / 345"],["Rara Chaap","235 / 345"],["Chaap Rogan Josh","235 / 345"],["Mushroom Masala","235 / 345"],["Malai Kofta","240 / 350"],["Paneer Bhurji","240 / 350"]
+      ]},
+      {category:"Tandoori & Platters",items:[
+        ["Mushroom Tikka","215 / 245"],["Kurkurra Mushroom","250"],["Achari Mushroom","190 / 220"],["Malai Chaap","190 / 220"],["Achari Paneer Tikka","220 / 250"],["Paneer Tikka","220 / 250"],["Dahi Ke Sholay","240 / 270"],["Malai Paneer Tikka","220 / 250"],["Kali Mirch Paneer Tikka","220 / 250"],["Bhatti Chaap","250"],["Fry Chaap","240"],["Tandoori Platter","255"],["Tandoori Chaap Platter","325"],["Kurkurra Snacks Platter","275"],["Family Snacks Platter","375"]
+      ]},
+      {category:"Chinese & Chowmein",items:[
+        ["Veg Chowmein","195"],["Chilli Garlic Noodle","205"],["Schezwan Noodle","205"],["Hakka Noodle","205"],["Chilli Chaap Noodle Mix","220"],["Veg Fried Rice","240"],["Veg Chowmein with Chilli Paneer","270"],["Veg Chowmein","195"]
+      ]},
+      {category:"Momos & Chinese Snacks",items:[
+        ["Veg Spring Roll","180"],["Kurkurra Veg Spring Roll","235"],["Veg Manchurian","275"],["Veg Salt and Pepper","275"],["Chilly Paneer","260 / 290"],["Honey Chilli Potato","260"],["Crispy Corn","210"],["Chilly Potato","215"],["French Fries","130"],["Peri-Peri Masala Fries","140"],["Momo Steam / Fried","145 / 165"],["Tandoori / Afghani","185 / 205"],["Kurkurra Momos","185 / 205"],["Paneer Momos","225 / 250"],["Chilly Paneer Momos","295"]
+      ]},
+      {category:"Rice & Biryani",items:[
+        ["Veg Biryani","290"],["Peas Pulao","185"],["Jeera Rice","105"],["Plain Rice","90"],["Fried Rice","195"],["Schezwan Fried Rice","195"],["Matki Mix Biryani","290"],["Rice Combo","140–200"]
+      ]},
+      {category:"Bread, Raita & Salad",items:[
+        ["Tawa Roti","20"],["Butter Roti","25"],["Roomali Roti","20"],["Tandoori Plain Roti","20"],["Tandoori Butter Roti","25"],["Missi Roti","65"],["Plain Naan","40"],["Garlic Naan","65"],["Garlic Paratha","65"],["Pudina Naan","65"],["Stuffed Paratha","85"],["Butter Naan","50"],["Lachcha Paratha","50"],["Pineapple Raita","105"],["Boondi Raita","90"],["Mix Raita","90"],["Plain Curd","60"],["Green Salad","60"],["Roasted Papad","35"]
+      ]},
+      {category:"Thalis & Combinations",items:[
+        ["Eco Thali","165"],["Deluxe Thali","210"],["Super Deluxe Thali","270"],["Mix Naan Thali","225"],["Deluxe Thali","325"],["Matki Family Combo","649"],["Dhurandhar Thali 1","599"],["Dhurandhar Thali 2","1199"],["Veg Tawa Kabab Masala + Butter Naan","290"],["Champaran Chaap + 2 Roomali Roti","270"]
+      ]},
+      {category:"Mocktails, Shakes & Ice Cream",items:[
+        ["Fresh Lime Soda","105"],["Virgin Mojito","105"],["Green Apple","105"],["Blue Ocean","105"],["Kiwi Crush","105"],["Brownie Shake","135"],["Cold Coffee","135"],["Chocolate Shake","135"],["Vanilla Shake","135"],["Sweet / Salt Lassi","95"],["Chocolate Ice Cream","60 / 100"],["Vanilla Ice Cream","60 / 100"],["Brownie Ice Cream","80 / 140"]
+      ]}
+    ];
+
+    const grid=document.getElementById("menu-grid"), filters=document.getElementById("filters");
+    const search=document.getElementById("menu-search"), noResults=document.getElementById("no-results");
+    let active="All";
+    function render(){
+      grid.innerHTML="";
+      filters.innerHTML="";
+      const categories=["All",...menuSections.map(s=>s.category)];
+      categories.forEach(category=>{
+        const button=document.createElement("button");
+        button.type="button";button.className=`filter${category===active?" active":""}`;
+        button.textContent=category==="All"?"All":category;
+        button.addEventListener("click",()=>{active=category;render()});
+        filters.append(button);
+      });
+      const term=search.value.trim().toLowerCase();
+      let visible=0;
+      menuSections.forEach(section=>{
+        if(active!=="All"&&section.category!==active)return;
+        const items=section.items.filter(([name])=>name.toLowerCase().includes(term));
+        if(!items.length)return;
+        visible+=items.length;
+        const card=document.createElement("article");
+        card.className="menu-card";
+        card.innerHTML=`<div class="menu-card-head"><h3>${section.category}</h3><span class="count">${items.length} items</span></div><ul class="menu-list">${items.map(([name,price])=>`<li><span class="dish-name">${name}</span><span class="dish-price">${price.startsWith("₹")||price.includes("₹")||/^\d/.test(price)?("₹"+price.replace(/^₹/,"")):"₹ "+price}</span></li>`).join("")}</ul>`;
+        grid.append(card);
+      });
+      noResults.classList.toggle("show",visible===0);
+    }
+    search.addEventListener("input",render);render();
+
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const lightbox=document.getElementById("lightbox"), lightboxImage=lightbox.querySelector("img");
+    document.querySelectorAll(".gallery button").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const image=button.querySelector("img");
+        lightboxImage.src=image.src;lightboxImage.alt=image.alt;
+        lightbox.classList.add("open");document.body.style.overflow="hidden";
+        lightbox.querySelector("button").focus();
+      });
+    });
+    function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";lightboxImage.src=""}
+    lightbox.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
+    lightbox.addEventListener("click",event=>{if(event.target===lightbox)closeLightbox()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&lightbox.classList.contains("open"))closeLightbox()});
+  </script>
+</body>
+</html>
